@@ -1,0 +1,348 @@
+Hệ thống sử dụng hai cấu trúc dữ liệu chính.
+
+2.1. Thực đơn đồ uống (DRINK_MENU)
+
+Thực đơn được lưu dưới dạng Dictionary nhằm tối ưu tốc độ tìm kiếm theo mã sản phẩm.
+
+Ví dụ:
+
+DRINK_MENU = {
+"P1": {
+"name": "Phin Sữa Đá",
+"price": 35000
+}
+}
+
+Mỗi sản phẩm bao gồm:
+
+Mã sản phẩm.
+Tên đồ uống.
+Đơn giá.
+
+Việc sử dụng Dictionary giúp truy xuất thông tin sản phẩm theo mã với độ phức tạp O(1).
+
+2.2. Giỏ hàng (current_order)
+
+Giỏ hàng được lưu dưới dạng List.
+
+Mỗi phần tử đại diện cho một món đã được khách đặt gồm:
+
+Mã sản phẩm.
+Tên sản phẩm.
+Đơn giá.
+Số lượng.
+
+Danh sách này được sử dụng để tính tổng hóa đơn khi thanh toán.
+
+PHÂN TÍCH CHỨC NĂNG
+
+3.1. Xem thực đơn
+
+Chức năng này hiển thị toàn bộ đồ uống hiện có trong hệ thống.
+
+Đầu vào:
+
+Không có.
+
+Xử lý:
+
+Duyệt Dictionary DRINK_MENU và in ra thông tin từng sản phẩm.
+
+Đầu ra:
+
+[Mã SP] - [Tên đồ uống] - [Giá tiền]
+
+Mục đích:
+
+Giúp nhân viên tra cứu sản phẩm trước khi tạo đơn hàng.
+
+3.2. Thêm món vào giỏ hàng
+
+Đây là chức năng quan trọng nhất của hệ thống.
+
+Đầu vào:
+
+Mã đồ uống.
+Số lượng.
+
+Xử lý:
+
+Chuẩn hóa mã sản phẩm bằng strip() và upper().
+Kiểm tra mã sản phẩm có tồn tại hay không.
+Kiểm tra số lượng hợp lệ.
+Thêm sản phẩm vào current_order.
+
+Đầu ra:
+
+Thông báo thêm món thành công.
+
+Logging:
+
+INFO - Added [quantity] of [drink_code] to order.
+
+3.3. Xem giỏ hàng và tính tổng tiền
+
+Chức năng này giúp thu ngân kiểm tra đơn hàng trước khi thanh toán.
+
+Đầu vào:
+
+Danh sách current_order.
+
+Xử lý:
+
+Duyệt toàn bộ sản phẩm trong giỏ hàng.
+Tính thành tiền từng món.
+Cộng dồn thành tổng hóa đơn.
+
+Đầu ra:
+
+Danh sách các món đã chọn.
+Tổng tiền cần thanh toán.
+
+Nếu giỏ hàng rỗng:
+
+Thông báo người dùng chọn món trước.
+
+3.4. Thanh toán
+
+Đầu vào:
+
+Lựa chọn xác nhận của người dùng.
+
+Xử lý:
+
+Tính tổng tiền hóa đơn.
+Yêu cầu xác nhận thanh toán.
+Nếu đồng ý thì xóa toàn bộ dữ liệu trong current_order.
+
+Đầu ra:
+
+Thông báo thanh toán thành công hoặc hủy giao dịch.
+
+Logging:
+
+INFO - Checkout successful.
+
+3.5. Thoát ca làm việc
+
+Đầu vào:
+
+Lựa chọn chức năng 5.
+
+Xử lý:
+
+Ghi log đăng xuất.
+Kết thúc chương trình.
+
+Logging:
+
+INFO - Cashier logged out. System shutdown.
+
+PHÂN TÍCH XỬ LÝ NGOẠI LỆ
+
+Đây là phần quan trọng nhất của chương trình nhằm đảm bảo hệ thống không bị dừng đột ngột khi người dùng nhập sai dữ liệu.
+
+4.1. ValueError
+
+Nguyên nhân:
+
+Người dùng nhập chữ thay vì số lượng.
+
+Ví dụ:
+
+abc
+hai
+xyz
+
+Giải pháp:
+
+Sử dụng try...except để bắt lỗi ValueError.
+
+Thông báo:
+
+"Vui lòng nhập số lượng là một số nguyên!"
+
+Logging:
+
+ERROR - ValueError - Invalid quantity input
+
+4.2. ItemNotFoundError
+
+Đây là ngoại lệ tự định nghĩa.
+
+Nguyên nhân:
+
+Mã sản phẩm không tồn tại trong DRINK_MENU.
+
+Ví dụ:
+
+A1
+B2
+X99
+
+Giải pháp:
+
+Raise ItemNotFoundError.
+
+Thông báo:
+
+"Mã đồ uống không hợp lệ, vui lòng kiểm tra lại thực đơn!"
+
+Logging:
+
+WARNING - ItemNotFoundError - Code: A1
+
+4.3. InvalidQuantityError
+
+Đây là ngoại lệ tự định nghĩa.
+
+Nguyên nhân:
+
+Số lượng nhỏ hơn hoặc bằng 0.
+
+Ví dụ:
+
+-1
+0
+
+Giải pháp:
+
+Raise InvalidQuantityError.
+
+Thông báo:
+
+"Số lượng phải lớn hơn 0!"
+
+Logging:
+
+WARNING - InvalidQuantityError - Quantity: -1
+
+PHÂN TÍCH LOGGING
+
+Hệ thống sử dụng module logging của Python.
+
+Cấu hình:
+
+logging.basicConfig(
+level=logging.INFO,
+format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+Mục đích:
+
+Theo dõi lịch sử thao tác.
+Hỗ trợ kiểm tra lỗi.
+Hỗ trợ bảo trì hệ thống.
+
+Các mức log sử dụng:
+
+INFO
+
+Thêm món thành công.
+Thanh toán thành công.
+Đăng xuất hệ thống.
+
+WARNING
+
+Mã sản phẩm không tồn tại.
+Số lượng không hợp lệ.
+
+ERROR
+
+Nhập sai định dạng dữ liệu.
+PHÂN TÍCH HÀM TÍNH TỔNG TIỀN
+
+Hàm calculate_total() nhận vào current_order.
+
+Thuật toán:
+
+Bước 1:
+
+Khởi tạo total = 0.
+
+Bước 2:
+
+Duyệt từng sản phẩm trong giỏ hàng.
+
+Bước 3:
+
+Tính:
+
+thanh_tien = don_gia × so_luong
+
+Bước 4:
+
+Cộng dồn vào biến total.
+
+Bước 5:
+
+Trả về tổng tiền cuối cùng.
+
+Ví dụ:
+
+P1:
+35.000 × 2 = 70.000
+
+F1:
+55.000 × 1 = 55.000
+
+Tổng:
+125.000 VNĐ
+
+Độ phức tạp:
+
+O(n)
+
+với n là số lượng sản phẩm trong giỏ hàng.
+
+PHÂN TÍCH UNIT TEST
+
+Chương trình sử dụng thư viện unittest để kiểm thử tự động.
+
+7.1. test_calculate_total
+
+Mục tiêu:
+
+Kiểm tra hàm calculate_total().
+
+Dữ liệu kiểm thử:
+
+P1 × 2
+F1 × 1
+
+Kết quả mong đợi:
+
+125000
+
+Nếu hàm tính sai, bài kiểm thử sẽ thất bại.
+
+7.2. test_invalid_quantity
+
+Mục tiêu:
+
+Kiểm tra chương trình có phát sinh InvalidQuantityError khi số lượng âm hay không.
+
+Kết quả mong đợi:
+
+assertRaises(InvalidQuantityError)
+
+Việc kiểm thử giúp đảm bảo các chức năng cốt lõi hoạt động chính xác trước khi đưa vào sử dụng.
+
+ĐÁNH GIÁ GIẢI PHÁP
+
+Ưu điểm:
+
+Cấu trúc chương trình rõ ràng.
+Dễ mở rộng thêm sản phẩm mới.
+Có xử lý ngoại lệ đầy đủ.
+Có ghi log hệ thống.
+Có Unit Test.
+Tuân thủ chuẩn PEP 8.
+Dễ bảo trì và nâng cấp.
+
+Nhược điểm:
+
+Chưa lưu dữ liệu vào cơ sở dữ liệu.
+Dữ liệu mất khi tắt chương trình.
+Chưa hỗ trợ nhiều hóa đơn đồng thời.
+Chưa có chức năng quản lý khách hàng.
